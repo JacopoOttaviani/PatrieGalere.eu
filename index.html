@@ -978,8 +978,9 @@ function setLang(lang) {
   document.getElementById('legend-items').innerHTML = '';
   buildCatUI();
 
-  // Rebuild charts if already shown
-  if (chartsReady) {
+  // Rebuild charts if already shown. chartsReady is declared in the later
+  // Overview <script>, which has not run yet when en/ calls setLang('en') on load.
+  if (typeof chartsReady !== 'undefined' && chartsReady) {
     destroyCharts();
     chartsReady = false;
     buildCharts();

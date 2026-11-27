@@ -9,6 +9,9 @@ All notable changes to this project are documented here, in reverse chronologica
 ### Changed
 - **Basemap without labels** — the OpenFreeMap Positron basemap now hides every label layer (place names, road names and shields, POIs, water names), so only land, water, roads and borders sit under the markers, at every zoom level. Labels are hidden by layer type rather than by name, so any label layer added upstream stays hidden too. The no-WebGL fallback (OpenStreetMap raster tiles) is unchanged.
 
+### Fixed
+- **English page load error** — opening `/en/` threw `ReferenceError: chartsReady is not defined`: `setLang('en')` runs at the end of the main script, before the Overview script that declares `chartsReady`, so the language switch stopped halfway. The rest of it now runs too: the death counter is formatted in English (2,504) and popups are rebound with English content. The check is guarded in all three pages.
+
 ---
 
 ## 2026-09-08
