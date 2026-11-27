@@ -1233,7 +1233,9 @@ const map = L.map('map', {
   preferCanvas: false
 });
 
-// Basemap: OpenFreeMap "Positron" vector tiles — free, no API key, no usage cap.
+// Basemap: OpenFreeMap "Positron" vector tiles — free, no API key, no usage cap —
+// with every label (place names, road names and shields, POIs) hidden, so only
+// land, water, roads and borders remain under the markers.
 // Falls back to OpenStreetMap raster tiles where WebGL is unavailable.
 var OSM_CREDIT = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 var DATA_CREDIT = 'Data: <a href="https://www.ristretti.it">Ristretti Orizzonti</a>';
@@ -1250,12 +1252,21 @@ function hasWebGL() {
 if (window.maplibregl && L.maplibreGL && hasWebGL()) {
   // maplibre-gl-leaflet reads credits from attributionControl.customAttribution,
   // not from the usual Leaflet `attribution` option.
-  L.maplibreGL({
+  var basemap = L.maplibreGL({
     style: 'https://tiles.openfreemap.org/styles/positron',
     attributionControl: {
       customAttribution: OSM_CREDIT + ' | <a href="https://openfreemap.org/">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/copyright">OpenMapTiles</a> | ' + DATA_CREDIT
     }
   }).addTo(map);
+  // No labels: hide every symbol layer by type, so labels added upstream stay hidden too.
+  var glMap = basemap.getMaplibreMap();
+  function hideBasemapLabels() {
+    glMap.getStyle().layers.forEach(function(l) {
+      if (l.type === 'symbol') glMap.setLayoutProperty(l.id, 'visibility', 'none');
+    });
+  }
+  if (glMap.isStyleLoaded()) hideBasemapLabels();
+  glMap.on('style.load', hideBasemapLabels);
 } else {
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: OSM_CREDIT + ' contributors | ' + DATA_CREDIT,

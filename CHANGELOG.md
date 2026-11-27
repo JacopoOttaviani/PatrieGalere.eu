@@ -4,6 +4,13 @@ All notable changes to this project are documented here, in reverse chronologica
 
 ---
 
+## 2026-11-27
+
+### Changed
+- **Basemap without labels** — the OpenFreeMap Positron basemap now hides every label layer (place names, road names and shields, POIs, water names), so only land, water, roads and borders sit under the markers, at every zoom level. Labels are hidden by layer type rather than by name, so any label layer added upstream stays hidden too. The no-WebGL fallback (OpenStreetMap raster tiles) is unchanged.
+
+---
+
 ## 2026-09-08
 
 ### Fixed
