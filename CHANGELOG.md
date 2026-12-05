@@ -4,6 +4,13 @@ All notable changes to this project are documented here, in reverse chronologica
 
 ---
 
+## 2026-12-05
+
+### Changed
+- **The JacopoOttaviani.com bar** — the dark header becomes the bar shared by Jacopo's projects (Bombe a Roma, Ecomostri, Rome, StradeMortali, Italia Fragile): the Moka and "JacopoOttaviani.com" link to the site (the Italian or English home, following the language switch), "›" and "PatrieGalere" say where you are, and the right end keeps this map's tagline with the data date, the death count and the Italiano / English switch. The bar's look lives in `bar.css` (copied unchanged in every project) with the Jost font in `fonts/` (SIL Open Font License); the page sets only its colours. The side panels and the legend start under the bar through one `--bar-h` value (62 px, 48 px at 900 px and below). The PatrieGalere logo leaves the header; the favicon is unchanged.
+
+---
+
 ## 2026-11-27
 
 ### Changed

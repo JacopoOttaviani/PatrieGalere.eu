@@ -120,24 +120,24 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.0/maplibre-gl.css">
+<link rel="preload" href="fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="bar.css?v=2026-12-05b">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:100%;height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;overflow:hidden}
 #map{position:absolute;inset:0;z-index:0}
 
-/* Header */
-#header{
-  position:absolute;top:0;left:0;right:0;z-index:1000;
-  background:rgba(10,12,20,0.88);
-  backdrop-filter:blur(8px);
-  color:#fff;
-  display:flex;align-items:center;gap:14px;
-  padding:12px 19px;
-}
-#header h1{font-size:1.32rem;font-weight:700;letter-spacing:-0.02em;white-space:nowrap}
-#header h1 span{color:#e74c3c}
-#header .logo-mark{width:26px;height:26px;flex:0 0 auto;display:block}
-#header p{font-size:0.86rem;color:#adb5bd;flex:1}
+/* The JacopoOttaviani.com bar (bar.css, the same on every project): its colours, the tagline and the count.
+   --bar-h is its height, which the side panels and the legend start under. */
+:root{--bar-h:62px}
+@media(max-width:900px){:root{--bar-h:48px}}
+nav.bar{--jo-paper:#0A0C14;--jo-ink:#F1F3F5;--jo-ink-3:#8A929B;--jo-accent:#e74c3c;--jo-rule:#2c3150;--jo-brand:#E0394F;
+  position:absolute;top:0;left:0;right:0;z-index:1000;}
+nav.bar .bar-tagline{min-width:0;max-width:560px;margin-right:8px;font-size:13px;font-weight:400;line-height:1.3;color:#adb5bd;text-align:right}
+nav.bar #total-badge{margin-right:2px}
+/* one row: the tagline leaves the bar below 1100px, the site name gives way to the Moka below 620px */
+@media(max-width:1099px){nav.bar .bar-tagline{display:none}}
+@media(max-width:619px){nav.bar .bar-home span{display:none}}
 #total-badge{
   background:#e74c3c;color:#fff;
   border-radius:20px;padding:4px 12px;
@@ -145,22 +145,6 @@ html,body{width:100%;height:100%;font-family:-apple-system,BlinkMacSystemFont,'S
 }
 #total-badge span{font-weight:400;opacity:.8}
 
-/* Language toggle */
-#lang-toggle{
-  display:flex;align-items:center;gap:3px;
-  font-size:0.9rem;white-space:nowrap;flex-shrink:0;
-}
-.lang-btn{
-  background:none;border:none;color:#6c757d;
-  cursor:pointer;padding:2px 5px;
-  font-size:0.9rem;font-weight:700;
-  letter-spacing:.02em;
-  transition:color .15s;
-  border-radius:3px;
-}
-.lang-btn:hover{color:#fff}
-.lang-btn.active{color:#fff}
-.lang-sep{color:#2c3150;font-size:0.84rem}
 
 /* Bottom button row */
 #bottom-btns{
@@ -266,18 +250,15 @@ html,body{width:100%;height:100%;font-family:-apple-system,BlinkMacSystemFont,'S
 
 /* Tablet (iPad) adjustments */
 @media(max-width:1024px) and (min-width:601px){
-  #legend{right:12px;left:auto;transform:none;top:58px;bottom:auto;width:auto}
+  #legend{right:12px;left:auto;transform:none;top:calc(var(--bar-h) + 10px);bottom:auto;width:auto}
   .leaflet-top.leaflet-left{top:unset!important;bottom:80px!important;left:12px!important}
   .leaflet-control-zoom{margin:0!important}
 }
 
 /* Mobile adjustments */
 @media(max-width:600px){
-  #header{padding:10px 14px}
-  #header p{display:none}
-  #header h1{font-size:1.2rem}
   #controls{width:calc(100vw - 24px);bottom:72px}
-  #legend{right:12px;left:auto;transform:none;top:58px;bottom:auto;width:auto}
+  #legend{right:12px;left:auto;transform:none;top:calc(var(--bar-h) + 10px);bottom:auto;width:auto}
   #footer{display:none}
   .leaflet-top.leaflet-left{top:unset!important;bottom:68px!important;left:12px!important}
   .leaflet-control-zoom{margin:0!important}
@@ -392,7 +373,7 @@ html,body{width:100%;height:100%;font-family:-apple-system,BlinkMacSystemFont,'S
 
 /* Shared sidebar base */
 #overview-panel,#progetto-panel,#links-panel{
-  position:absolute;top:50px;left:0;bottom:68px;
+  position:absolute;top:var(--bar-h);left:0;bottom:68px;
   width:380px;z-index:999;
   background:rgba(10,12,20,0.96);
   backdrop-filter:blur(12px);
@@ -475,9 +456,9 @@ html,body{width:100%;height:100%;font-family:-apple-system,BlinkMacSystemFont,'S
     font-size:0.75rem;
   }
   #controls{bottom:64px}
-  #overview-panel{width:100%;top:48px;bottom:56px}
-  #progetto-panel{width:100%;top:48px;bottom:56px}
-  #links-panel{width:100%;top:48px;bottom:56px}
+  #overview-panel{width:100%;top:var(--bar-h);bottom:56px}
+  #progetto-panel{width:100%;top:var(--bar-h);bottom:56px}
+  #links-panel{width:100%;top:var(--bar-h);bottom:56px}
 }
 </style>
 </head>
@@ -487,17 +468,20 @@ html,body{width:100%;height:100%;font-family:-apple-system,BlinkMacSystemFont,'S
 
 <div id="footer">Made with &#x1F499; by <a href="https://www.linkedin.com/in/jacopo-ottaviani/" target="_blank" rel="noopener">Jacopo Ottaviani</a></div>
 
-<div id="header">
-  <img class="logo-mark" src="favicon.svg" alt="" aria-hidden="true">
-  <h1>Patrie<span>Galere</span></h1>
-  <p id="header-tagline" data-i18n-html="tagline">Mappa dei decessi in carcere in Italia <span style="opacity:.55">&#xB7; 2002&#x2013;2026 &middot; dati aggiornati al 20 maggio 2026</span></p>
-  <div id="total-badge"><span data-i18n="deaths_badge">decessi: </span><span id="death-count">0</span></div>
-  <div id="lang-toggle">
-    <a class="lang-btn active" id="btn-it" href="/PatrieGalere.eu/it/" onclick="event.preventDefault();setLang('it')">IT</a>
-    <span class="lang-sep">|</span>
-    <a class="lang-btn" id="btn-en" href="/PatrieGalere.eu/en/" onclick="event.preventDefault();setLang('en')">EN</a>
+<nav class="bar" aria-label="Jacopo Ottaviani">
+  <div class="bar-crumbs">
+    <a class="bar-home" href="https://jacopoottaviani.com/it/" aria-label="JacopoOttaviani.com"><svg class="bar-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="var(--jo-brand)" d="M29.4 6.3a3.3 3.3 0 1 0 6.6 0a3.3 3.3 0 1 0 -6.6 0ZM19.7 11.9 L45.7 11.9 L45.7 15 L19.7 15ZM18.7 17.4 L46.7 17.4 L43.7 31.4 L21.7 31.4ZM9.3 17.4 L16.3 17.4 L17.6 24ZM49.05 17.9 A7.16 7.16 0 0 1 46.05 31.9ZM21.7 33.8 L43.7 33.8 L47.2 60 L18.2 60Z"/></svg><span>JacopoOttaviani.com</span></a>
+    <span class="bar-sep" aria-hidden="true">›</span>
+    <span class="bar-here" aria-current="page">PatrieGalere</span>
   </div>
-</div>
+  <div class="bar-right">
+    <p id="header-tagline" class="bar-tagline" data-i18n-html="tagline">Mappa dei decessi in carcere in Italia <span style="opacity:.55">&#xB7; 2002&#x2013;2026 &middot; dati aggiornati al 20 maggio 2026</span></p>
+    <div id="total-badge"><span data-i18n="deaths_badge">decessi: </span><span id="death-count">0</span></div>
+    <div class="bar-lang" role="group" aria-label="Lingua">
+      <a id="btn-it" href="/PatrieGalere.eu/it/" hreflang="it" lang="it" aria-current="page" aria-label="Italiano" onclick="event.preventDefault();setLang('it')"><span class="full">Italiano</span><span class="short">IT</span></a><span class="sep" aria-hidden="true">/</span><a id="btn-en" href="/PatrieGalere.eu/en/" hreflang="en" lang="en" aria-label="English" onclick="event.preventDefault();setLang('en')"><span class="full">English</span><span class="short">EN</span></a>
+    </div>
+  </div>
+</nav>
 
 <div id="bottom-btns">
 <button id="ctrl-btn" onclick="toggleControls()">
@@ -946,9 +930,13 @@ function setLang(lang) {
   document.documentElement.lang = lang;
   document.title = t('page_title');
 
-  // Toggle button state
-  document.getElementById('btn-it').classList.toggle('active', lang === 'it');
-  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  // Toggle button state, and send the Moka home to the site in the same language
+  ['it', 'en'].forEach(function(l) {
+    var b = document.getElementById('btn-' + l);
+    if (l === lang) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+  document.querySelector('nav.bar .bar-home').href = lang === 'en' ? 'https://jacopoottaviani.com/' : 'https://jacopoottaviani.com/it/';
+  document.querySelector('nav.bar .bar-lang').setAttribute('aria-label', lang === 'en' ? 'Language' : 'Lingua');
 
   // Update data-i18n (textContent)
   document.querySelectorAll('[data-i18n]').forEach(function(el) {
